@@ -1,14 +1,13 @@
 <p align="center">
   <!-- https://readme-typing-svg.demolab.com/ -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi,+I'm+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer">
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi,+I'm+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer&color=000000">
-    <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi,+I'm+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer" alt="Ong Yu Sheng – Software Engineer, Cloud Engineer, Data & AI Engineer, Electronics Engineer">
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi%2C+I%27m+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer">
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi%2C+I%27m+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer&color=000000">
+    <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=18&duration=2000&pause=1000&center=true&vCenter=true&width=500&height=40&lines=Hi%2C+I%27m+Yu+Sheng;Software+Engineer;Cloud+Engineer;Data+%26+AI+Engineer;Electronics+Engineer" alt="Ong Yu Sheng – Software Engineer, Cloud Engineer, Data & AI Engineer, Electronics Engineer">
   </picture>
   <br/>
   <!-- https://github.com/inttter/md-badges -->
   <a href="https://www.linkedin.com/in/yu-sheng-o/"><img src="https://img.shields.io/badge/-LinkedIn-blue?style=flat&logo=linkedin" alt="LinkedIn"></a>
-  <a href="https://huggingface.co/NotYuSheng"><img src="https://img.shields.io/badge/-Hugging%20Face-FFD21E?style=flat&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
   <a href="https://scholar.google.com/citations?&user=hF0-7VEAAAAJ"><img src="https://img.shields.io/badge/Scholar-100000?style=flat&logo=GoogleScholar&logoColor=white&color=0181FF" alt="Google Scholar"></a>
   <a href="https://www.cloudskillsboost.google/public_profiles/8e7d31c6-6924-49c6-bfc6-8e7255c2b16b"><img src="https://img.shields.io/badge/Google%20Cloud-%234285F4.svg?style=flat&logo=google-cloud&logoColor=white" alt="Google Cloud"></a>
   <a href="https://www.hackerrank.com/profile/NotYuSheng"><img src="https://img.shields.io/badge/-HackerRank-00EA64?style=flat&logo=HackerRank&logoColor=white" alt="HackerRank"></a>
