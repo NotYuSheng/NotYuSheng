@@ -67,6 +67,8 @@ jobs:
       - name: Commit cards if changed
         run: |
           sudo rm -rf profile-summary-card-output
+          # Only keep the cards the README uses
+          sudo rm -f cards/react/2-* cards/react/3-* cards/react/README.md cards/swift/2-* cards/swift/3-* cards/swift/README.md
           sudo chown -R "$(id -u):$(id -g)" cards
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
