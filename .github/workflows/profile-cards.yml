@@ -1,0 +1,81 @@
+name: Profile cards
+
+# Pre-render the stats cards into the repo so the README never depends on a
+# third-party image service being up. If a run fails, the last good cards stay.
+on:
+  schedule:
+    - cron: "0 0 * * *" # daily, 08:00 SGT
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/profile-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The action wipes its output folder on every run, so generate one theme
+      # at a time and move it aside before the next run.
+      - name: Generate dark cards (react)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          UTC_OFFSET: 8
+          THEME: react
+          AUTO_PUSH: false
+      - run: mkdir -p cards && rm -rf cards/react && sudo mv profile-summary-card-output/react cards/react
+
+      - name: Generate light cards (swift)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          UTC_OFFSET: 8
+          THEME: swift
+          AUTO_PUSH: false
+      - run: rm -rf cards/swift && sudo mv profile-summary-card-output/swift cards/swift
+
+      # github-stats-alpha has no Action, so snapshot its live output. Only
+      # overwrite when the response is a real SVG; otherwise keep the last good copy.
+      - name: Snapshot github-stats-alpha card
+        continue-on-error: true
+        run: |
+          mkdir -p cards/stats-alpha
+          base="https://github-stats-alpha.vercel.app/api?username=${{ github.repository_owner }}"
+          fetch() {
+            if curl -sfL --max-time 30 "$base&$2" -o /tmp/card.svg && grep -q '<svg' /tmp/card.svg; then
+              mv /tmp/card.svg "cards/stats-alpha/$1.svg"
+            else
+              echo "::warning::github-stats-alpha $1 card failed; keeping previous copy"
+            fi
+          }
+          fetch dark  "cc=22272e&tc=37BCF6&ic=fff&bc=0000"
+          fetch light "cc=f7f7f7&bc=ffff"
+
+      - name: Commit cards if changed
+        run: |
+          sudo rm -rf profile-summary-card-output
+          # Only keep the cards the README uses
+          sudo rm -f cards/react/2-* cards/react/3-* cards/react/README.md cards/swift/2-* cards/swift/3-* cards/swift/README.md
+          sudo chown -R "$(id -u):$(id -g)" cards
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards
+          if git diff --cached --quiet; then
+            echo "Cards unchanged"
+          else
+            git commit -m "chore: update profile cards"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
