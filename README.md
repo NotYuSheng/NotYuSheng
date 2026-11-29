@@ -15,9 +15,9 @@
   <br/>
   <!-- Cards are pre-rendered daily by .github/workflows/profile-cards.yml -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="cards/react/3-stats.svg">
-    <source media="(prefers-color-scheme: light)" srcset="cards/swift/3-stats.svg">
-    <img src="cards/react/3-stats.svg" alt="GitHub stats for NotYuSheng">
+    <source media="(prefers-color-scheme: dark)" srcset="cards/stats-alpha/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="cards/stats-alpha/light.svg">
+    <img src="cards/stats-alpha/dark.svg" alt="GitHub stats for NotYuSheng">
   </picture>
 </p>
 

@@ -47,6 +47,23 @@ jobs:
           AUTO_PUSH: false
       - run: rm -rf cards/swift && sudo mv profile-summary-card-output/swift cards/swift
 
+      # github-stats-alpha has no Action, so snapshot its live output. Only
+      # overwrite when the response is a real SVG; otherwise keep the last good copy.
+      - name: Snapshot github-stats-alpha card
+        continue-on-error: true
+        run: |
+          mkdir -p cards/stats-alpha
+          base="https://github-stats-alpha.vercel.app/api?username=${{ github.repository_owner }}"
+          fetch() {
+            if curl -sfL --max-time 30 "$base&$2" -o /tmp/card.svg && grep -q '<svg' /tmp/card.svg; then
+              mv /tmp/card.svg "cards/stats-alpha/$1.svg"
+            else
+              echo "::warning::github-stats-alpha $1 card failed; keeping previous copy"
+            fi
+          }
+          fetch dark  "cc=22272e&tc=37BCF6&ic=fff&bc=0000"
+          fetch light "cc=f7f7f7&bc=ffff"
+
       - name: Commit cards if changed
         run: |
           sudo rm -rf profile-summary-card-output
